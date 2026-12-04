@@ -748,5 +748,28 @@ atAdd("at-aau-ai"," GPA bar, Dec 2026: AAU's admission pages were bot-protected 
 NOT_DONE.push("Confirm University of Klagenfurt's master GPA threshold for Bangladesh (site was bot-protected); and ask University of Vienna whether CGPA 3.44 can satisfy its '80%' alternative to the 3.75 bar");
 
 
+
+/* ---- Cross-country entry-requirement verification (Dec 2026) ----
+   Verified numeric GPA/GRE gates at the programs where a cutoff could
+   actually affect the applicant (CGPA 3.44/4.0, no GRE). */
+
+// UNSW MIT: 65% minimum (cognate) -> clears easily
+atSet("au-unsw-it",{eligibility:"match",verify:false});
+atAdd("au-unsw-it"," Entry verified Dec 2026 (unsw.edu.au): cognate bachelor (CS/IT/SE) with a minimum 65% weighted average. Your CGPA 3.44/4.0 (~86%) clears this comfortably. IELTS via UNSW English requirements; your 6.5 is fine. Main caveat is cost (no funding) not eligibility.");
+
+// Melbourne MCS: WAM 75% + 25 pts maths/stats
+atAdd("au-melb-cs"," Entry verified Dec 2026 (study.unimelb.edu.au): requires a cognate bachelor with a weighted average mark (WAM) of 75%, plus at least 25 points of university maths/statistics. IELTS 6.5 (no band below 6.0) - you meet it. Your CGPA 3.44/4.0 likely converts above 75%, but Melbourne adjusts WAM by your institution's grading - CONFIRM your converted WAM before relying on this. High tuition, no funding.");
+
+// Monash Data Science: confirm (fetch failed)
+atAdd("au-monash-ds"," Entry, Dec 2026: Monash Data Science requires a cognate bachelor plus a maths/stats prerequisite; the course page would not load to confirm the exact average, but Monash's usual bar (credit/~65%) is well below your ~86%. CONFIRM the current entry average and the maths prerequisite on the Monash course page.");
+
+// TU Delft: GRE required for non-EU + ranked-batch admission -> at risk (no GRE)
+atSet("nl-tudelft-cs",{eligibility:"caution",verify:false});
+Object.assign(META["nl-tudelft-cs"]||(META["nl-tudelft-cs"]={}),{gre:"yes"});
+atAdd("nl-tudelft-cs"," Entry verified Dec 2026 (tudelft.nl): non-EU applicants with an international bachelor MUST take the GRE General Test, and admission is by ranked batch (best-ranked up to capacity) with a 15 January deadline. You do not have a GRE, so TU Delft is at risk unless you sit it; it is also highly competitive. No fixed CGPA cutoff, but CGPA is a ranking criterion.");
+
+NOT_DONE.push("Confirm converted WAM for University of Melbourne (needs 75%) and Monash Data Science entry average; decide whether to sit the GRE for TU Delft (required for non-EU)");
+
+
 window.PD={RETIRE,SCH_RETIRE,PATCH,EXTRA,META,PROFS,SCH_PATCH,SCH_EXTRA,SCH_META,GUIDE,NOT_DONE,TASKS};
 })();
