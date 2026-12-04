@@ -706,5 +706,47 @@ TASKS["2027-07"]=(TASKS["2027-07"]||[]).concat(["Austria: TU Wien winter deadlin
 NOT_DONE.push("Austria professors to contact at TU Wien / JKU / Klagenfurt (distributed systems, ML, federated learning) - named supervisor list still to build");
 
 
+
+/* ---- Austria GPA bars for Bangladeshi master's applicants (verified Dec 2026) ----
+   Vienna publishes a country-specific CGPA requirement of 3.75/4.0 (or 80%)
+   for Bangladesh - above the applicant's 3.44 - so Vienna moves to "caution".
+   TU Wien, JKU and Innsbruck set no country-specific CGPA minimum (admission by
+   individual equivalence / relevant-bachelor review; federal floor CGPA 3.0,
+   which 3.44 clears). Klagenfurt's pages were bot-protected and could not be
+   re-read, so it is flagged to confirm. */
+
+// University of Vienna: 3.75 bar -> at risk
+["at-univie-cs","at-univie-ds"].forEach(id=>{
+  atSet(id,{eligibility:"caution",priority:"low"});
+  atAdd(id," GPA bar, verified Dec 2026 on the University of Vienna country-specific requirements page: Bangladeshi master's applicants must have a CGPA of at least 3.75/4.0 (or 80%). Your 3.44/4.0 is BELOW this - so Vienna is at risk. The only possible opening is the '80%' alternative if the admission office converts your CGPA proportionally (3.44/4.0 is about 86%), but that reading is not guaranteed. Email the Vienna admission office with your transcript before committing to the application or the in-person entrance exam. VFS competence-check fee for Vienna is about EUR 150.");
+});
+
+// TU Wien: no country-specific CGPA bar
+["at-tuwien-se","at-tuwien-ds","at-tuwien-lc"].forEach(id=>{
+  atAdd(id," GPA bar, verified Dec 2026: TU Wien sets NO country-specific CGPA minimum for Bangladesh - a 4-year bachelor is assessed individually for equivalence, so the federal floor (CGPA 3.0) applies and your 3.44 clears it. Unlike the University of Vienna, TU Wien does not require 3.75.");
+});
+
+// JKU: relevant-bachelor, no CGPA bar
+["at-jku-cs","at-jku-ai"].forEach(id=>{
+  atAdd(id," GPA bar, verified Dec 2026: JKU sets NO CGPA minimum - master admission is by a 'relevant bachelor' (at least 120 ECTS across CS areas: maths/theory, software, hardware, systems, applications/AI), which your CSE degree meets. No 3.75 rule like the University of Vienna.");
+});
+
+// Innsbruck: individual review, no CGPA bar
+atAdd("at-uibk-cs"," GPA bar, verified Dec 2026: Innsbruck sets NO country-specific CGPA minimum - a 4-year Bangladeshi bachelor is reviewed individually for equivalence (federal floor CGPA 3.0, which your 3.44 clears). No 3.75 rule like the University of Vienna.");
+
+// Klagenfurt: could not re-verify (site bot-protected) -> confirm
+atSet("at-aau-ai",{verify:true});
+atAdd("at-aau-ai"," GPA bar, Dec 2026: AAU's admission pages were bot-protected when checked and could not be read; from the programme's admission regulation, entry is a relevant CS/engineering bachelor plus IELTS 6.5 (>=6.0 each), with no published CGPA minimum. CONFIRM the GPA threshold directly with AAU admissions before relying on this.");
+
+// Update Austria guide to surface the Vienna caveat
+(function(){
+  const g=GUIDE.find(x=>x.country==="Austria");
+  if(g){
+    g.points.splice(1,0,"GPA bars differ by university (verified Dec 2026): the University of Vienna requires CGPA 3.75/4.0 (or 80%) for Bangladeshi master's applicants - ABOVE your 3.44, so Vienna is at risk. TU Wien, JKU and Innsbruck set no such bar (individual equivalence review; your 3.44 clears the federal 3.0 floor). Klagenfurt: confirm directly.");
+  }
+})();
+NOT_DONE.push("Confirm University of Klagenfurt's master GPA threshold for Bangladesh (site was bot-protected); and ask University of Vienna whether CGPA 3.44 can satisfy its '80%' alternative to the 3.75 bar");
+
+
 window.PD={RETIRE,SCH_RETIRE,PATCH,EXTRA,META,PROFS,SCH_PATCH,SCH_EXTRA,SCH_META,GUIDE,NOT_DONE,TASKS};
 })();
